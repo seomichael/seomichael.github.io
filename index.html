@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mike Seo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --border: rgba(0,0,0,0.08);
+      --text: #1a1a18;
+      --muted: #6b6b66;
+      --accent: #185fa5;
+      --accent-bg: #e6f1fb;
+      --teal-bg: #e1f5ee;
+      --teal-text: #085041;
+      --purple-bg: #eeedfe;
+      --purple-text: #3c3489;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111110;
+        --surface: #1c1c1a;
+        --border: rgba(255,255,255,0.08);
+        --text: #e8e8e4;
+        --muted: #9a9a94;
+        --accent: #378add;
+        --accent-bg: #0c447c;
+        --teal-bg: #085041;
+        --teal-text: #9fe1cb;
+        --purple-bg: #3c3489;
+        --purple-text: #cecbf6;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    nav .name { font-weight: 600; font-size: 15px; }
+    nav ul { list-style: none; display: flex; gap: 1.5rem; }
+    nav ul li a { font-size: 14px; color: var(--muted); }
+    nav ul li a:hover { color: var(--text); text-decoration: none; }
+
+    /* Layout */
+    .container { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-inner { display: flex; align-items: flex-start; gap: 2rem; }
+    .avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--accent-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 600; color: var(--accent);
+      flex-shrink: 0;
+    }
+    .hero h1 { font-size: 28px; font-weight: 600; line-height: 1.2; margin-bottom: 6px; }
+    .hero .role { font-size: 15px; color: var(--muted); margin-bottom: 1.25rem; }
+    .hero .bio { font-size: 16px; line-height: 1.75; max-width: 560px; margin-bottom: 1.5rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.75rem; }
+    .badge {
+      font-size: 12px; font-weight: 500; padding: 5px 14px;
+      border-radius: 20px; border: 0.5px solid transparent;
+    }
+    .badge-blue  { background: var(--accent-bg); color: var(--accent); }
+    .badge-teal  { background: var(--teal-bg);   color: var(--teal-text); }
+    .badge-purple{ background: var(--purple-bg);  color: var(--purple-text); }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+    .contact-row a { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .contact-row a:hover { color: var(--text); text-decoration: none; }
+
+    /* Sections */
+    section { padding: 3.5rem 0; border-bottom: 0.5px solid var(--border); }
+    section:last-child { border-bottom: none; }
+    .section-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Experience */
+    .exp-item { margin-bottom: 2.5rem; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 2px; }
+    .exp-company { font-weight: 600; font-size: 15px; }
+    .exp-date { font-size: 13px; color: var(--muted); white-space: nowrap; }
+    .exp-role { font-size: 14px; color: var(--muted); margin-bottom: 0.75rem; }
+    .exp-bullets { list-style: none; padding: 0; }
+    .exp-bullets li {
+      font-size: 14px; line-height: 1.65; color: var(--text);
+      padding-left: 1.25rem; position: relative; margin-bottom: 6px;
+    }
+    .exp-bullets li::before {
+      content: '–'; position: absolute; left: 0; color: var(--muted);
+    }
+
+    /* Education */
+    .edu-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-school { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+    .edu-degree { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+    .edu-detail { font-size: 13px; color: var(--muted); }
+    .edu-date { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 560px) {
+      .hero-inner { flex-direction: column; gap: 1rem; }
+      .exp-header { flex-direction: column; }
+      .edu-item { flex-direction: column; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="name">Mike Seo</span>
+  <ul>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+  <div class="container">
+
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="hero-inner">
+        <div class="avatar">MS</div>
+        <div>
+          <h1>Mike Seo</h1>
+          <p class="role">Head of Strategic Initiatives · Key Capture Energy &nbsp;·&nbsp; New York, NY</p>
+          <p class="bio">
+            Former McKinsey consultant with deep operating experience in BESS and renewables. Now leading growth strategy, capital allocation, and digital infrastructure at KCE — a leading battery energy storage developer. Trusted advisor to the CEO on organizational design, investor relations, and market expansion, with a track record of unlocking over $1B in value across energy, infrastructure, and technology engagements.
+          </p>
+          <div class="badges">
+            <span class="badge badge-blue">Energy strategy &amp; BESS</span>
+            <span class="badge badge-teal">Growth strategy &amp; capital allocation</span>
+            <span class="badge badge-purple">Financial modeling &amp; analytics</span>
+          </div>
+          <div class="contact-row" id="contact">
+            <a href="mailto:mikehjseo@gmail.com">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+              mikehjseo@gmail.com
+            </a>
+            <a href="tel:7138347602">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 4.18 2 2 0 015.07 2h3a2 2 0 012 1.72c.13.96.37 1.9.72 2.81a2 2 0 01-.45 2.11L9 9.91a16 16 0 006.09 6.09l1.27-1.27a2 2 0 012.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0122 16.92z"/></svg>
+              (713) 834-7602
+            </a>
+            <a href="https://www.linkedin.com/in/mikehjseo" target="_blank" rel="noopener">
+              <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 014 0v4M11 10v7"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <p class="section-label">Experience</p>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-company">Key Capture Energy (KCE)</span>
+          <span class="exp-date">Jun 2025 – Present</span>
+        </div>
+        <p class="exp-role">Head of Strategic Initiatives · New York, NY / Houston, TX</p>
+        <ul class="exp-bullets">
+          <li>Driving equity story and marketing materials for KCE's $200M+ capital raise; own design and sign-off of Teaser, Early Look, and CIM</li>
+          <li>Developed KCE's 5-year growth strategy, including market prioritization and expansion beyond ERCOT</li>
+          <li>Shaping digital infrastructure strategy, aligning BESS development with hyperscaler demand and near-term growth opportunities</li>
+          <li>Led company-wide org redesign with CEO &amp; CFO, reducing SG&amp;A by 10% and extending cash runway</li>
+          <li>Architected pipeline prioritization and competition analysis framework — core to KCE's Investment Highlights</li>
+          <li>UIRR financial analysis across IX queue informing pricing strategy, most recently for NY ISC bids (6 projects, ~700 MW)</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-company">PassKey (SK Group Affiliate &amp; KCE Sponsor)</span>
+          <span class="exp-date">Jul 2024 – Jun 2025</span>
+        </div>
+        <p class="exp-role">Senior Manager of Strategy · New York, NY</p>
+        <ul class="exp-bullets">
+          <li>Joined new GIC team of ex-McKinsey/BCG consultants to shape SK's US energy strategy and manage portfolio companies</li>
+          <li>Designed and executed KCE's Value Creation Plan, defining the 5-year growth roadmap to 3× capacity</li>
+          <li>Developed project finance framework for early-to-mid stage pipeline, forecasting UIRR and returns to drive prioritization</li>
+          <li>Identified strategic acquisition targets across the US energy transition value chain</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-company">McKinsey &amp; Company</span>
+          <span class="exp-date">Jun 2021 – May 2024</span>
+        </div>
+        <p class="exp-role">Associate · New York, NY</p>
+        <ul class="exp-bullets">
+          <li>Identified ~$900M (10–15%) in capex savings for a large utility's capital projects program; led alignment on ~40-initiative roadmap</li>
+          <li>Developed growth strategy for tech-enabled geospatial firm, identifying ~$300M in 5-year top-line growth opportunities</li>
+          <li>Led 8-member McKinsey-client team to close ~$200M deficit from $1.9B budgeted capital spend for major US utility</li>
+          <li>Forecasted 30-year revenue and income for PE-backed toll road to support firm's exit strategy</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-company">Evolve Partners</span>
+          <span class="exp-date">Mar 2019 – Jun 2021</span>
+        </div>
+        <p class="exp-role">Client Partner · Houston, TX</p>
+        <ul class="exp-bullets">
+          <li>Designed data governance and management dashboards for a global chemical company's $3.2B capital project</li>
+          <li>Led strategic initiatives focused on delivering strong KPIs, improving compliance, and removing bottlenecks</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-header">
+          <span class="exp-company">Trindent / Highland Group</span>
+          <span class="exp-date">Sep 2017 – Mar 2019</span>
+        </div>
+        <p class="exp-role">Contract Consultant · Toronto, ON</p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <p class="section-label">Education</p>
+
+      <div class="edu-item">
+        <div>
+          <p class="edu-school">Rotman School of Management, University of Toronto</p>
+          <p class="edu-degree">Master of Business Administration</p>
+          <p class="edu-detail">GMAT 760 (99th percentile) · GPA 3.80/4.00 · Bregman Scholar (top 10%) · Andrew Alexander Kinghorn Fellowship</p>
+        </div>
+        <span class="edu-date">Jun 2017</span>
+      </div>
+
+      <div class="edu-item">
+        <div>
+          <p class="edu-school">Vanderbilt University</p>
+          <p class="edu-degree">Bachelor of Arts, Economics</p>
+          <p class="edu-detail">GPA 3.73/4.00 · Graduated Cum Laude · Dean's List 2010–2013</p>
+        </div>
+        <span class="edu-date">May 2014</span>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <p>Mike Seo · New York, NY · <a href="mailto:mikehjseo@gmail.com">mikehjseo@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
